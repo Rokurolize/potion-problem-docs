@@ -9,12 +9,19 @@ This project contains mathematical documentation for the "Potion Problem" - a pr
 - `elegant_solution.md` - English version of the mathematical explanation
 - `elegant_solution-ja.md` - Japanese version (日本語版)
 - `elegant_solution.html` - Modern HTML version with MathJax rendering (English)
-- `elegant_solution-ja-corrected.html` - HTML version with proper LaTeX notation (Japanese)
+- `elegant_solution-ja.html` - HTML version with proper LaTeX notation (Japanese)
 
 ### LaTeX Files (for PDF generation)
 - `elegant_solution.tex` - English LaTeX source
 - `elegant_solution-ja.tex` - Japanese LaTeX source (requires pdflatex with CJK support)
 - `elegant_solution-ja-xelatex.tex` - Japanese LaTeX source for XeLaTeX
+
+### Utilities
+- `fix_unicode_math.py` - Python script to convert Unicode math notation to LaTeX
+
+### Reference Documentation
+- `数学論文に引用すべき正確な参考文献の包括的調査結果.md` - Comprehensive reference survey
+- `学術論文の参考文献一覧：ベストプラクティスに基づく包括的な出典表記.md` - Academic reference list
 
 ## Mathematical Content
 The problem explores:
