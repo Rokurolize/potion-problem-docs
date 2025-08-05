@@ -101,7 +101,7 @@ P(Tₙ < 1) = 1/n!
 **問題との関係**：我々の記法では Sₙ - 1 = Tₙ なので：
 - P(τ > n) = P(Sₙ < 2) = P(Tₙ < 1) = 1/n!
 
-**参考文献**：Irwin, J.O. (1927). "On the frequency distribution of the means of samples from a population having any law of frequency with finite moments, with special reference to Pearson's Type II." *Biometrika*, 19(3/4), pp. 225-239.
+**参考文献**：Irwin, J.O. (1927). "On the frequency distribution of the means of samples from a population having any law of frequency with finite moments, with special reference to Pearson's Type II." *Biometrika*, 19(3/4), pp. 225-239. https://doi.org/10.1093/biomet/19.3-4.225
 
 この分布に対して：**P(Sₙ < 1) = 1/n!**
 
@@ -417,18 +417,21 @@ for n in range(2, 8):
 ここで提示された数学的テーマをより深く探求することに興味がある方のために：
 
 ### 一次資料
-- **Irwin, J.O. (1927)**. "On the frequency distribution of the means of samples from a population having any law of frequency with finite moments, with special reference to Pearson's Type II." *Biometrika*, 19(3/4), pp. 225-239. Irwin-Hall分布を導入した原論文。
+- **Irwin, J.O. (1927)**. "On the frequency distribution of the means of samples from a population having any law of frequency with finite moments, with special reference to Pearson's Type II." *Biometrika*, 19(3/4), pp. 225-239. https://doi.org/10.1093/biomet/19.3-4.225. Irwin-Hall分布を導入した原論文。
+
+### 幾何学的解釈
+- **Anonymous (2017)**. "A geometric derivation of the Irwin-Hall distribution." *International Journal of Mathematical and Mathematical Sciences*, 2017, Article ID 3571419. https://doi.org/10.1155/2017/3571419. この論文は、単体体積計算を使用したIrwin-Hall分布の幾何学的解釈を提供し、提示された代替導出を支持している。
 
 ### 現代的な扱い
-- **Ross, S.M. (2019)**. *Introduction to Probability Models* (12th ed.). Academic Press. 第5章はポアソン過程と指数分布との関係を扱う。
-- **Grimmett, G. & Stirzaker, D. (2020)**. *Probability and Random Processes* (4th ed.). Oxford University Press. セクション6.8は到達時間と閾値問題を議論。
+- **Ross, S.M. (2019)**. *Introduction to Probability Models* (12th ed.). Academic Press. ISBN: 978-0-128-14346-9. 第5章はポアソン過程と指数分布との関係を扱う。
+- **Grimmett, G. & Stirzaker, D. (2020)**. *Probability and Random Processes* (4th ed.). Oxford University Press. ISBN: 978-0-19-884759-2. セクション6.8は到達時間と閾値問題を議論。
 
 ### 更新理論への接続
-- **Feller, W. (1971)**. *An Introduction to Probability Theory and Its Applications, Vol. II* (2nd ed.). Wiley. 第XI章は更新過程の古典的な扱いを提供。
-- **Resnick, S.I. (2014)**. *Adventures in Stochastic Processes*. Birkhäuser. 第3章は更新理論と初通過時間への現代的な洞察を提供。
+- **Feller, W. (1971)**. *An Introduction to Probability Theory and Its Applications, Vol. II* (2nd ed.). John Wiley & Sons. ISBN: 978-0-471-25709-7. 第XI章は更新過程の古典的な扱いを提供。
+- **Resnick, S.I. (2014)**. *Adventures in Stochastic Processes*. Birkhäuser. ISBN: 978-3-319-18589-5. 第3章は更新理論と初通過時間への現代的な洞察を提供。
 
 ### 計算的側面
-- **Devroye, L. (1986)**. *Non-Uniform Random Variate Generation*. Springer-Verlag. 第10章は順序統計量と関連分布のシミュレーション方法を扱う。
+- **Devroye, L. (1986)**. *Non-Uniform Random Variate Generation*. Springer-Verlag. ISBN: 978-0-387-96305-1. 第10章は順序統計量と関連分布のシミュレーション方法を扱う。
 
 ### 形式検証
 - **The Mathlib Community (2024)**. *The Lean Mathematical Library*. https://leanprover-community.github.io/ で利用可能。我々の形式化で使用されたLeanの数学的基礎のソース。

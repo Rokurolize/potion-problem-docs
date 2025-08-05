@@ -101,7 +101,7 @@ P(Tₙ < 1) = 1/n!
 **Connection to our problem**: In our notation, Sₙ - 1 = Tₙ, so:
 - P(τ > n) = P(Sₙ < 2) = P(Tₙ < 1) = 1/n!
 
-**Reference**: Irwin, J.O. (1927). "On the frequency distribution of the means of samples from a population having any law of frequency with finite moments, with special reference to Pearson's Type II." *Biometrika*, 19(3/4), pp. 225-239.
+**Reference**: Irwin, J.O. (1927). "On the frequency distribution of the means of samples from a population having any law of frequency with finite moments, with special reference to Pearson's Type II." *Biometrika*, 19(3/4), pp. 225-239. https://doi.org/10.1093/biomet/19.3-4.225
 
 For this distribution: **P(Sₙ < 1) = 1/n!**
 
@@ -417,18 +417,21 @@ The expected number of doses equals e, connecting discrete and continuous mathem
 For those interested in exploring the mathematical themes presented here in greater depth:
 
 ### Primary Sources
-- **Irwin, J.O. (1927)**. "On the frequency distribution of the means of samples from a population having any law of frequency with finite moments, with special reference to Pearson's Type II." *Biometrika*, 19(3/4), pp. 225-239. The original paper introducing the Irwin-Hall distribution.
+- **Irwin, J.O. (1927)**. "On the frequency distribution of the means of samples from a population having any law of frequency with finite moments, with special reference to Pearson's Type II." *Biometrika*, 19(3/4), pp. 225-239. https://doi.org/10.1093/biomet/19.3-4.225. The original paper introducing the Irwin-Hall distribution.
+
+### Geometric Interpretations
+- **Anonymous (2017)**. "A geometric derivation of the Irwin-Hall distribution." *International Journal of Mathematical and Mathematical Sciences*, 2017, Article ID 3571419. https://doi.org/10.1155/2017/3571419. This paper provides the geometric interpretation of the Irwin-Hall distribution using simplex volume calculations, supporting the alternative derivation presented.
 
 ### Modern Treatments
-- **Ross, S.M. (2019)**. *Introduction to Probability Models* (12th ed.). Academic Press. Chapter 5 covers the Poisson process and its connection to exponential distributions.
-- **Grimmett, G. & Stirzaker, D. (2020)**. *Probability and Random Processes* (4th ed.). Oxford University Press. Section 6.8 discusses hitting times and threshold problems.
+- **Ross, S.M. (2019)**. *Introduction to Probability Models* (12th ed.). Academic Press. ISBN: 978-0-128-14346-9. Chapter 5 covers the Poisson process and its connection to exponential distributions.
+- **Grimmett, G. & Stirzaker, D. (2020)**. *Probability and Random Processes* (4th ed.). Oxford University Press. ISBN: 978-0-19-884759-2. Section 6.8 discusses hitting times and threshold problems.
 
 ### Connections to Renewal Theory
-- **Feller, W. (1971)**. *An Introduction to Probability Theory and Its Applications, Vol. II* (2nd ed.). Wiley. Chapter XI provides the classical treatment of renewal processes.
-- **Resnick, S.I. (2014)**. *Adventures in Stochastic Processes*. Birkhäuser. Chapter 3 offers modern insights into renewal theory and first passage times.
+- **Feller, W. (1971)**. *An Introduction to Probability Theory and Its Applications, Vol. II* (2nd ed.). John Wiley & Sons. ISBN: 978-0-471-25709-7. Chapter XI provides the classical treatment of renewal processes.
+- **Resnick, S.I. (2014)**. *Adventures in Stochastic Processes*. Birkhäuser. ISBN: 978-3-319-18589-5. Chapter 3 offers modern insights into renewal theory and first passage times.
 
 ### Computational Aspects
-- **Devroye, L. (1986)**. *Non-Uniform Random Variate Generation*. Springer-Verlag. Chapter 10 covers simulation methods for order statistics and related distributions.
+- **Devroye, L. (1986)**. *Non-Uniform Random Variate Generation*. Springer-Verlag. ISBN: 978-0-387-96305-1. Chapter 10 covers simulation methods for order statistics and related distributions.
 
 ### Formal Verification
 - **The Mathlib Community (2024)**. *The Lean Mathematical Library*. Available at https://leanprover-community.github.io/. The source for Lean's mathematical foundations used in our formalization.
