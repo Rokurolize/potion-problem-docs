@@ -1,0 +1,86 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Set up Japanese fonts
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\setmonofont{Noto Sans Mono CJK JP}
+
+% Define theorem environments
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{補題}
+\newtheorem{proposition}{命題}
+\newtheorem{definition}{定義}
+\newtheorem{remark}{注釈}
+
+% Code listing settings
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{orange},
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10}
+}
+
+\title{媚薬問題：$e$へのエレガントな数学的旅}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{問題}
+
+\begin{quote}
+女騎士「私に何を飲ませた！」\\
+オーク「飲む前の感度をn倍とした時に、感度をn+m倍(m:[0,1)、毎回の摂取ごとに独立して判定される)まで引き上げる薬だ。通常時の感度を1倍として、お前の感度が2倍になるまでこれを飲ませる」\\
+女騎士「私が媚薬を飲む回数の期待値はどれくらいになるんだ……？」
+\end{quote}
+
+このカラフルなファンタジーの物語の背後には、ランダム性と数学の最も基本的な定数の一つを結びつける深遠な数学的問題が隠されています。
+
+\section{数学的定式化}
+
+\subsection{形式的設定}
+
+確率空間 $(\Omega, \mathcal{F}, P)$ を以下のように定義します：
+\begin{itemize}
+    \item $\Omega = [0,1)^{\mathbb{N}}$ は $[0,1)$ 内の実数の無限列の空間
+    \item $\mathcal{F}$ は積$\sigma$-代数
+    \item $P$ は $[0,1)$ 上の一様分布の積測度
+\end{itemize}
+
+定義：
+\begin{itemize}
+    \item 確率変数：$m_n : \Omega \to [0,1)$、ここで $\omega = (\omega_1, \omega_2, \ldots) \in \Omega$ に対して $m_n(\omega) = \omega_n$
+    \item 各 $m_n$ は独立に $\text{Uniform}[0,1)$ に従う
+    \item 初期感度：$S_0 = 1$
+    \item 部分和：$n \geq 1$ に対して $S_n = 1 + \sum_{i=1}^n m_i$
+    \item 自然フィルトレーション：$\mathcal{F}_n = \sigma(m_1, \ldots, m_n)$
+\end{itemize}
+
+問題は問う：\textbf{$\mathbb{E}[\tau]$ は何か？}
+
+同値な表現：\textbf{合計が1を超えるまでに、平均何個の一様[0,1)確率変数を加える必要があるか？}
+
+\section{驚くべき答え}
+
+\[
+\boxed{\mathbb{E}[\tau] = e \approx 2.718281828\ldots}
+\]
+
+この結果は Lean 4 で形式化されています。
+
+\end{document}
