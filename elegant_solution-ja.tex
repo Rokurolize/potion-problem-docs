@@ -1,3 +1,13 @@
+% chktex-file 9    % Allow half-open intervals like [0,1)
+% chktex-file 3    % Parenthesis in math/formulas are intentional
+% chktex-file 8    % Dash style in references is acceptable here
+% chktex-file 12   % Spacing around URLs/quotes not critical
+% chktex-file 36   % Japanese punctuation around parentheses
+% chktex-file 38   % Punctuation before quotes (Japanese typography)
+% chktex-file 44   % Optional-arg in optional-arg false positives
+% chktex-file 13   % Intersentence spacing after abbreviations
+% chktex-file 15   % False positive around \begin{document}
+% chktex-file 17   % Bracket/paren counts in half-open intervals
 \documentclass[12pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
@@ -9,7 +19,7 @@
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage[japanese]{babel}
-\usepackage{bxdpx-beamer}
+% \usepackage{bxdpx-beamer} % not needed for pdflatex; avoid driver conflicts
 
 % Define theorem environments
 \newtheorem{theorem}{定理}
@@ -42,7 +52,7 @@
 
 \begin{quote}
 女騎士「私に何を飲ませた！」\\
-オーク「飲む前の感度をn倍とした時に、感度をn+m倍(m:[0,1)、毎回の摂取ごとに独立して判定される)まで引き上げる薬だ。通常時の感度を1倍として、お前の感度が2倍になるまでこれを飲ませる」\\
+オーク「飲む前の感度を n 倍とした時に、感度を n+m 倍まで引き上げる薬だ。ここで $m \in [0,1)$ は毎回の摂取ごとに独立に判定される。一方、通常時の感度を 1 倍として、お前の感度が 2 倍になるまでこれを飲ませる」\\
 女騎士「私が媚薬を飲む回数の期待値はどれくらいになるんだ……？」
 \end{quote}
 
@@ -175,7 +185,11 @@ $T_n$ は連続分布を持つ（連続確率変数の和として）ので：
 
 \textbf{参考文献}：Irwin, J.O. (1927). ``On the frequency distribution of the means of samples from a population having any law of frequency with finite moments, with special reference to Pearson's Type II.'' \textit{Biometrika}, 19(3/4), pp. 225-239. \url{https://doi.org/10.1093/biomet/19.3-4.225}
 
-この分布に対して：$P(S_n < 1) = \frac{1}{n!}$
+この分布に対して：$P(T_n < 1) = \frac{1}{n!}$（同値に $P(S_n < 2) = \frac{1}{n!}$）
+
+\begin{remark}
+本稿では一様分布を $[0,1)$ 上で定義しているが、Irwin--Hall 分布は典型的に $[0,1]$ 上の一様分布で述べられる。端点 $1$ の差は測度 $0$ であり、$P(T_n < 1) = P(T_n \le 1)$ など本稿の結論に影響しない。
+\end{remark}
 
 \subsubsection{幾何確率による別導出}
 
@@ -195,6 +209,8 @@ P(T_n < 1) = \int\cdots\int_{u_1+\cdots+u_n<1, u_i\geq0} 1 \, du_1\cdots du_n
 \[
 \Delta_n = \{(u_1,\ldots,u_n) : u_i \geq 0, \sum u_i < 1\}
 \]
+従って $P(T_n<1) = \operatorname{Vol}(\Delta_n)$ である。次の定理より $\operatorname{Vol}(\Delta_n) = 1/n!$ が成り立つので、命題の主張が従う。\qedhere
+\end{proof}
 
 \textbf{幾何学的直観}：$n$次元単位単体は、$n$個の非負座標の和が1未満となる領域である。低次元での視覚化：
 
@@ -223,7 +239,8 @@ P(T_n < 1) = \int\cdots\int_{u_1+\cdots+u_n<1, u_i\geq0} 1 \, du_1\cdots du_n
 $\text{Vol}(\Delta_n) = \frac{1}{n!}$
 \end{theorem}
 
-\textbf{帰納法による証明}：
+\begin{proof}
+帰納法で示す。
 \begin{itemize}
     \item 基底：$(n=1)$：$\Delta_1 = \{u_1 : 0 \leq u_1 < 1\}$ なので、$\text{Vol}(\Delta_1) = 1 = \frac{1}{1!}$ ✓
     \item 帰納段階：$\text{Vol}(\Delta_{n-1}) = \frac{1}{(n-1)!}$ と仮定する。すると：
@@ -287,9 +304,8 @@ $P(\tau = n) = \frac{n-1}{n!}$ ($n \geq 2$) なので：
 
 \begin{align}
 \mathbb{E}[\tau] &= \sum_{n=2}^\infty n \cdot \frac{n-1}{n!}\\
-&= \sum_{n=2}^\infty \frac{(n-1) \cdot n!}{n! \cdot (n-1)!}\\
-&= \sum_{n=2}^\infty \frac{n-1}{(n-1)!}\\
-&= \sum_{n=2}^\infty \frac{1}{(n-2)!}
+&= \sum_{n=2}^\infty \frac{n(n-1)}{n!}\\
+&= \sum_{n=2}^\infty \frac{1}{(n-2)!}\quad(\text{since } n! = n(n-1)(n-2)!)
 \end{align}
 
 $k = n-2$ とおくと：
@@ -335,6 +351,13 @@ $\sum_{n=0}^\infty \frac{1}{n!} = e$ が収束するので、我々の級数も�
 \[
 \sum_{n=0}^\infty f(n) = \sum_{i=0}^{k-1} f(i) + \sum_{n=0}^\infty f(n+k)
 \]
+\begin{proof}
+部分和 $S_N = \sum_{n=0}^{N} f(n)$、$T_N = \sum_{n=0}^{N} f(n+k)$ とおく。有限和の恒等式
+\[
+\sum_{n=0}^{N} f(n+k) = \sum_{n=0}^{N+k} f(n) - \sum_{i=0}^{k-1} f(i)
+\]
+が成り立つ。$f$ が総和可能なので $S_N \to \sum_{n=0}^{\infty} f(n)$、また $T_N \to \sum_{n=0}^{\infty} f(n+k)$。$N\to\infty$ を取れば主張が従う。
+\end{proof}
 
 これを $f(n) = n \cdot P(\tau = n)$、$k = 2$ として適用：
 \begin{align}
