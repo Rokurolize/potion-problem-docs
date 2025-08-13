@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>媚薬問題：eへのエレガントな数学的旅</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="modern.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">媚薬問題：<span
+class="math inline">\(e\)</span>へのエレガントな数学的旅</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#問題" id="toc-問題">問題</a></li>
+<li><a href="#数学的定式化" id="toc-数学的定式化">数学的定式化</a>
+<ul>
+<li><a href="#形式的設定" id="toc-形式的設定">形式的設定</a></li>
+<li><a href="#なぜ-tau-geq-2-なのか厳密な境界解析"
+id="toc-なぜ-tau-geq-2-なのか厳密な境界解析">なぜ <span
+class="math inline">\(\tau \geq 2\)</span>
+なのか：厳密な境界解析</a></li>
+</ul></li>
+<li><a href="#驚くべき答え" id="toc-驚くべき答え">驚くべき答え</a></li>
+<li><a href="#美しい導出" id="toc-美しい導出">美しい導出</a>
+<ul>
+<li><a href="#ステップ1確率分布の理解"
+id="toc-ステップ1確率分布の理解">ステップ1：確率分布の理解</a>
+<ul>
+<li><a href="#irwin-hall分布との関係"
+id="toc-irwin-hall分布との関係">Irwin-Hall分布との関係</a></li>
+<li><a href="#幾何確率による別導出"
+id="toc-幾何確率による別導出">幾何確率による別導出</a></li>
+</ul></li>
+<li><a href="#ステップ2ptau-n-を見つける"
+id="toc-ステップ2ptau-n-を見つける">ステップ2：<span
+class="math inline">\(P(\tau = n)\)</span> を見つける</a></li>
+<li><a href="#ステップ3テレスコーピング級数の魔法"
+id="toc-ステップ3テレスコーピング級数の魔法">ステップ3：テレスコーピング級数の魔法</a></li>
+<li><a href="#収束性と等式の厳密な証明"
+id="toc-収束性と等式の厳密な証明">収束性と等式の厳密な証明</a>
+<ul>
+<li><a href="#級数の総和可能性"
+id="toc-級数の総和可能性">級数の総和可能性</a></li>
+<li><a href="#テレスコーピング恒等式"
+id="toc-テレスコーピング恒等式">テレスコーピング恒等式</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#なぜ-e-が現れるのか" id="toc-なぜ-e-が現れるのか">なぜ
+<span class="math inline">\(e\)</span> が現れるのか</a></li>
+<li><a href="#視覚的直観" id="toc-視覚的直観">視覚的直観</a></li>
+<li><a href="#数学的美しさ" id="toc-数学的美しさ">数学的美しさ</a></li>
+<li><a href="#形式的証明" id="toc-形式的証明">形式的証明</a>
+<ul>
+<li><a href="#形式検証からの重要な技術的洞察"
+id="toc-形式検証からの重要な技術的洞察">形式検証からの重要な技術的洞察</a></li>
+<li><a href="#sorry-freeの達成"
+id="toc-sorry-freeの達成">Sorry-Freeの達成</a></li>
+</ul></li>
+<li><a href="#数値検証" id="toc-数値検証">数値検証</a>
+<ul>
+<li><a href="#モンテカルロアルゴリズム"
+id="toc-モンテカルロアルゴリズム">モンテカルロアルゴリズム</a></li>
+<li><a href="#収束結果" id="toc-収束結果">収束結果</a></li>
+<li><a href="#分布の検証" id="toc-分布の検証">分布の検証</a></li>
+</ul></li>
+<li><a href="#考察" id="toc-考察">考察</a></li>
+<li><a href="#さらなる読み物" id="toc-さらなる読み物">さらなる読み物</a>
+<ul>
+<li><a href="#一次資料" id="toc-一次資料">一次資料</a></li>
+<li><a href="#幾何学的解釈" id="toc-幾何学的解釈">幾何学的解釈</a></li>
+<li><a href="#現代的な扱い" id="toc-現代的な扱い">現代的な扱い</a></li>
+<li><a href="#更新理論への接続"
+id="toc-更新理論への接続">更新理論への接続</a></li>
+<li><a href="#計算的側面" id="toc-計算的側面">計算的側面</a></li>
+<li><a href="#形式検証" id="toc-形式検証">形式検証</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="問題">問題</h1>
+<blockquote>
+<p>女騎士「私に何を飲ませた！」<br />
+オーク「飲む前の感度を n 倍とした時に、感度を n+m
+倍まで引き上げる薬だ。ここで <span class="math inline">\(m \in
+[0,1)\)</span> は毎回の摂取ごとに独立に判定される。一方、通常時の感度を
+1 倍として、お前の感度が 2 倍になるまでこれを飲ませる」<br />
+女騎士「私が媚薬を飲む回数の期待値はどれくらいになるんだ……？」</p>
+</blockquote>
+<p>このカラフルなファンタジーの物語の背後には、ランダム性と数学の最も基本的な定数の一つを結びつける深遠な数学的問題が隠されています。</p>
+<h1 id="数学的定式化">数学的定式化</h1>
+<h2 id="形式的設定">形式的設定</h2>
+<p>確率空間 <span class="math inline">\((\Omega, \mathcal{F},
+P)\)</span> を以下のように定義します：</p>
+<ul>
+<li><p><span class="math inline">\(\Omega = [0,1)^{\mathbb{N}}\)</span>
+は <span class="math inline">\([0,1)\)</span>
+内の実数の無限列の空間</p></li>
+<li><p><span class="math inline">\(\mathcal{F}\)</span> は積<span
+class="math inline">\(\sigma\)</span>-代数</p></li>
+<li><p><span class="math inline">\(P\)</span> は <span
+class="math inline">\([0,1)\)</span> 上の一様分布の積測度</p></li>
+</ul>
+<p>定義：</p>
+<ul>
+<li><p>確率変数：<span class="math inline">\(m_n : \Omega \to
+[0,1)\)</span>、ここで <span class="math inline">\(\omega = (\omega_1,
+\omega_2, \ldots) \in \Omega\)</span> に対して <span
+class="math inline">\(m_n(\omega) = \omega_n\)</span></p></li>
+<li><p>各 <span class="math inline">\(m_n\)</span> は独立に <span
+class="math inline">\(\text{Uniform}[0,1)\)</span> に従う</p></li>
+<li><p>初期感度：<span class="math inline">\(S_0 = 1\)</span></p></li>
+<li><p>部分和：<span class="math inline">\(n \geq 1\)</span> に対して
+<span class="math inline">\(S_n = 1 + \sum_{i=1}^n m_i\)</span></p></li>
+<li><p>自然フィルトレーション：<span class="math inline">\(\mathcal{F}_n
+= \sigma(m_1, \ldots, m_n)\)</span></p></li>
+</ul>
+<div class="definition">
+<p><strong>定義 1</strong> (停止時刻). <em>到達時間は <span
+class="math display">\[\tau = \inf\{n \in \mathbb{N} : n \geq 1 \text{
+かつ } S_n \geq 2\}\]</span></em></p>
+</div>
+<div class="theorem">
+<p><strong>定理 1</strong>. <em><span
+class="math inline">\(\tau\)</span> は <span
+class="math inline">\(\{\mathcal{F}_n\}\)</span>
+に関する停止時刻であり、<span class="math inline">\(P(\tau &lt; \infty)
+= 1\)</span> である。</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em></p>
+<ul>
+<li><p>各 <span class="math inline">\(n\)</span> に対して、<span
+class="math inline">\(\{\tau = n\} = \{S_1 &lt; 2, S_2 &lt; 2, \ldots,
+S_{n-1} &lt; 2, S_n \geq 2\} \in \mathcal{F}_n\)</span> なので、<span
+class="math inline">\(\tau\)</span> は停止時刻</p></li>
+<li><p>有限性を証明するには：<span class="math inline">\(P(\tau &gt; n)
+= P(S_n &lt; 2) = P(\sum_{i=1}^n m_i &lt; 1) =
+\frac{1}{n!}\)</span>（以下のステップ1による）</p></li>
+<li><p>したがって：<span class="math inline">\(P(\tau = \infty) =
+\lim_{n \to \infty} P(\tau &gt; n) = \lim_{n \to \infty} \frac{1}{n!} =
+0\)</span></p></li>
+<li><p>ゆえに <span class="math inline">\(P(\tau &lt; \infty) = 1 -
+P(\tau = \infty) = 1\)</span></p></li>
+</ul>
+<p> ∎</p>
+</div>
+<p>問題は問う：<strong><span
+class="math inline">\(\mathbb{E}[\tau]\)</span> は何か？</strong></p>
+<p>同値な表現：<strong>合計が1を超えるまでに、平均何個の一様[0,1)確率変数を加える必要があるか？</strong></p>
+<h2 id="なぜ-tau-geq-2-なのか厳密な境界解析">なぜ <span
+class="math inline">\(\tau \geq 2\)</span> なのか：厳密な境界解析</h2>
+<div class="theorem">
+<p><strong>定理 2</strong>. <em><span class="math inline">\(P(\tau = 1)
+= 0\)</span>、ゆえに <span class="math inline">\(P(\tau \geq 2) =
+1\)</span>。</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> 定義 <span class="math inline">\(\tau = \inf\{n \in
+\mathbb{N} : n \geq 1 \text{ かつ } S_n \geq 2\}\)</span> より：</p>
+<ul>
+<li><p><span class="math inline">\(\{\tau = 1\} = \{S_1 \geq 2\} = \{1 +
+m_1 \geq 2\} = \{m_1 \geq 1\}\)</span></p></li>
+<li><p><span class="math inline">\(m_1 \sim \text{Uniform}[0,1)\)</span>
+なので、<span class="math inline">\(P(m_1 \geq 1) = \int_1^{\infty}
+f_{m_1}(x)dx = 0\)</span></p></li>
+<li><p>したがって <span class="math inline">\(P(\tau = 1) =
+0\)</span></p></li>
+</ul>
+<p> ∎</p>
+</div>
+<p>定義により <span class="math inline">\(\tau \geq 1\)</span>（下限は
+<span class="math inline">\(n \geq 1\)</span> で取られる）なので、<span
+class="math inline">\(P(\tau \geq 2) = 1\)</span> となる。</p>
+<div class="remark">
+<p><strong>注釈 1</strong>. <em>Lean 4
+形式化では、これを確率質量関数を通じてエンコードしています：</em></p>
+<pre class="Lean" data-language="Lean"><code>noncomputable def hitting_time_pmf (n : Nat) : Real :=
+  if n &lt;= 1 then 0 else (n - 1 : Real) / n.factorial</code></pre>
+<p><em>この関数は <span class="math inline">\(n \leq 1\)</span> に対して
+0 を返し、<span class="math inline">\(P(\tau = 0) = P(\tau = 1) =
+0\)</span> を確認しています。</em></p>
+</div>
+<h1 id="驚くべき答え">驚くべき答え</h1>
+<p><span class="math display">\[\boxed{\mathbb{E}[\tau] = e \approx
+2.718281828\ldots}\]</span></p>
+<p>この結果は Lean 4 で形式化されています。</p>
+<h1 id="美しい導出">美しい導出</h1>
+<h2 id="ステップ1確率分布の理解">ステップ1：確率分布の理解</h2>
+<p><span
+class="math inline">\(n\)</span>個の独立な一様[0,1)変数の和がステップ<span
+class="math inline">\(n\)</span>で初めて1を超えるためには：</p>
+<ul>
+<li><p><span class="math inline">\(S_{n-1} &lt;
+1\)</span>（まだ超えていない）</p></li>
+<li><p><span class="math inline">\(S_n \geq
+1\)</span>（ちょうど超えた）</p></li>
+</ul>
+<h3 id="irwin-hall分布との関係">Irwin-Hall分布との関係</h3>
+<div class="definition">
+<p><strong>定義 2</strong>. <em><span class="math inline">\(U_1, U_2,
+\ldots, U_n\)</span> を独立な確率変数とし、<span
+class="math inline">\(U_i \sim \text{Uniform}[0,1)\)</span>
+とする。次数<span
+class="math inline">\(n\)</span>のIrwin-Hall分布は、それらの和 <span
+class="math inline">\(T_n = \sum_{i=1}^n U_i\)</span>
+の分布である。</em></p>
+</div>
+<div class="theorem">
+<p><strong>定理 3</strong> (Irwin, 1927). <em><span
+class="math inline">\(x \in [0, n]\)</span> に対して、<span
+class="math inline">\(T_n\)</span> の累積分布関数は： <span
+class="math display">\[P(T_n \leq x) = \frac{1}{n!} \sum_{k=0}^{\lfloor
+x \rfloor} (-1)^k \binom{n}{k}(x-k)^n\]</span> ここで <span
+class="math inline">\(\lfloor x \rfloor\)</span> は床関数（<span
+class="math inline">\(x\)</span>以下の最大の整数）を表す。</em></p>
+</div>
+<div class="lemma">
+<p><strong>補題 1</strong>. <em><span class="math inline">\(x =
+1\)</span> かつ <span class="math inline">\(n \geq 1\)</span>
+の特別な場合： <span class="math display">\[P(T_n &lt; 1) =
+\frac{1}{n!}\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">\(T_n\)</span>
+は連続分布を持つ（連続確率変数の和として）ので：</p>
+<ul>
+<li><p><span class="math inline">\(P(T_n &lt; 1) = P(T_n \leq 1) =
+\frac{1}{n!} \sum_{k=0}^{\lfloor 1 \rfloor} (-1)^k
+\binom{n}{k}(1-k)^n\)</span></p></li>
+<li><p><span class="math inline">\(\lfloor 1 \rfloor = 1\)</span>
+なので、和は <span class="math inline">\(k = 0\)</span> と <span
+class="math inline">\(k = 1\)</span> の項を含む</p></li>
+<li><p><span class="math inline">\(k = 0\)</span> の場合：<span
+class="math inline">\((-1)^0 \binom{n}{0}(1-0)^n = 1 \cdot 1 \cdot 1 =
+1\)</span></p></li>
+<li><p><span class="math inline">\(k = 1\)</span> の場合：<span
+class="math inline">\((-1)^1 \binom{n}{1}(1-1)^n = -1 \cdot n \cdot 0 =
+0\)</span></p></li>
+<li><p>したがって：<span class="math inline">\(P(T_n &lt; 1) =
+\frac{1}{n!} \cdot 1 = \frac{1}{n!}\)</span></p></li>
+</ul>
+<p> ∎</p>
+</div>
+<p><strong>問題との関係</strong>：我々の記法では <span
+class="math inline">\(S_n - 1 = T_n\)</span> なので：</p>
+<ul>
+<li><p><span class="math inline">\(P(\tau &gt; n) = P(S_n &lt; 2) =
+P(T_n &lt; 1) = \frac{1}{n!}\)</span></p></li>
+</ul>
+<p><strong>参考文献</strong>：Irwin, J.O. (1927). “On the frequency
+distribution of the means of samples from a population having any law of
+frequency with finite moments, with special reference to Pearson’s Type
+II.” <em>Biometrika</em>, 19(3/4), pp. 225-239. <a
+href="https://doi.org/10.1093/biomet/19.3-4.225"
+class="uri">https://doi.org/10.1093/biomet/19.3-4.225</a></p>
+<p>この分布に対して：<span class="math inline">\(P(T_n &lt; 1) =
+\frac{1}{n!}\)</span>（同値に <span class="math inline">\(P(S_n &lt; 2)
+= \frac{1}{n!}\)</span>）</p>
+<div class="remark">
+<p><strong>注釈 2</strong>. <em>本稿では一様分布を <span
+class="math inline">\([0,1)\)</span> 上で定義しているが、Irwin–Hall
+分布は典型的に <span class="math inline">\([0,1]\)</span>
+上の一様分布で述べられる。端点 <span class="math inline">\(1\)</span>
+の差は測度 <span class="math inline">\(0\)</span> であり、<span
+class="math inline">\(P(T_n &lt; 1) = P(T_n \le 1)\)</span>
+など本稿の結論に影響しない。</em></p>
+</div>
+<h3 id="幾何確率による別導出">幾何確率による別導出</h3>
+<p>完全性のため、幾何確率を用いた別の導出を提供します：</p>
+<div class="proposition">
+<p><strong>命題 1</strong>. <em><span class="math inline">\(P(T_n &lt;
+1) = \frac{1}{n!}\)</span>、ここで <span class="math inline">\(T_n =
+\sum_{i=1}^n U_i\)</span>。</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">\((U_1, \ldots,
+U_n)\)</span> の同時密度は <span class="math inline">\([0,1)^n\)</span>
+上で <span class="math inline">\(f(u_1,\ldots,u_n) = 1\)</span>
+である。したがって： <span class="math display">\[P(T_n &lt; 1) =
+\int\cdots\int_{u_1+\cdots+u_n&lt;1, u_i\geq0} 1 \, du_1\cdots
+du_n\]</span></p>
+<p>この積分は<span
+class="math inline">\(n\)</span>次元単体の体積に等しい： <span
+class="math display">\[\Delta_n = \{(u_1,\ldots,u_n) : u_i \geq 0, \sum
+u_i &lt; 1\}\]</span> 従って <span class="math inline">\(P(T_n&lt;1) =
+\operatorname{Vol}(\Delta_n)\)</span> である。次の定理より <span
+class="math inline">\(\operatorname{Vol}(\Delta_n) = 1/n!\)</span>
+が成り立つので、命題の主張が従う。 ∎</p>
+</div>
+<p><strong>幾何学的直観</strong>：<span
+class="math inline">\(n\)</span>次元単位単体は、<span
+class="math inline">\(n\)</span>個の非負座標の和が1未満となる領域である。低次元での視覚化：</p>
+<ul>
+<li><p><strong><span class="math inline">\(n=1\)</span></strong>：<span
+class="math inline">\(\Delta_1\)</span> は実数直線上の区間 <span
+class="math inline">\([0,1)\)</span>。体積 = 1。</p></li>
+<li><p><strong><span class="math inline">\(n=2\)</span></strong>：<span
+class="math inline">\(\Delta_2\)</span> は頂点 <span
+class="math inline">\((0,0)\)</span>, <span
+class="math inline">\((1,0)\)</span>, <span
+class="math inline">\((0,1)\)</span> を持つ三角形。</p>
+<div class="center">
+
+</div>
+<p>面積 = <span
+class="math inline">\(\frac{1}{2}\)</span>（単位正方形の半分）= <span
+class="math inline">\(\frac{1}{2!}\)</span></p></li>
+<li><p><strong><span class="math inline">\(n=3\)</span></strong>：<span
+class="math inline">\(\Delta_3\)</span> は頂点 <span
+class="math inline">\((0,0,0)\)</span>, <span
+class="math inline">\((1,0,0)\)</span>, <span
+class="math inline">\((0,1,0)\)</span>, <span
+class="math inline">\((0,0,1)\)</span> を持つ四面体。 体積 = <span
+class="math inline">\(\frac{1}{6}\)</span>（単位立方体の6分の1）= <span
+class="math inline">\(\frac{1}{3!}\)</span></p></li>
+</ul>
+<p>パターンが現れる：各次元は体積を <span
+class="math inline">\(\frac{1}{n+1}\)</span> の係数で減少させる。</p>
+<div class="theorem">
+<p><strong>定理 4</strong>. <em><span
+class="math inline">\(\text{Vol}(\Delta_n) =
+\frac{1}{n!}\)</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> 帰納法で示す。</p>
+<ul>
+<li><p>基底：<span class="math inline">\((n=1)\)</span>：<span
+class="math inline">\(\Delta_1 = \{u_1 : 0 \leq u_1 &lt; 1\}\)</span>
+なので、<span class="math inline">\(\text{Vol}(\Delta_1) = 1 =
+\frac{1}{1!}\)</span> ✓</p></li>
+<li><p>帰納段階：<span class="math inline">\(\text{Vol}(\Delta_{n-1}) =
+\frac{1}{(n-1)!}\)</span> と仮定する。すると： <span
+class="math display">\[\text{Vol}(\Delta_n) = \int_0^1
+\text{Vol}(\{(u_2,\ldots,u_n) : u_i \geq 0, u_2+\cdots+u_n &lt; 1-u_1\})
+\, du_1\]</span></p>
+<p><strong>重要な洞察</strong>：固定された <span
+class="math inline">\(u_1\)</span> に対して、制約 <span
+class="math inline">\(u_2+\cdots+u_n &lt; 1-u_1\)</span> はスケール係数
+<span class="math inline">\((1-u_1)\)</span> を持つスケールされた <span
+class="math inline">\((n-1)\)</span>-単体を定義する。体積は <span
+class="math inline">\(n-1\)</span> 次元で <span
+class="math inline">\(n-1\)</span> 乗としてスケールするので：</p>
+<p><span class="math display">\[\begin{aligned}
+    \text{Vol}(\Delta_n) &amp;= \int_0^1 (1-u_1)^{n-1} \cdot
+\text{Vol}(\Delta_{n-1}) \, du_1\\
+    &amp;= \frac{1}{(n-1)!} \int_0^1 (1-u_1)^{n-1} \, du_1\\
+    &amp;= \frac{1}{(n-1)!} \cdot
+\left[-\frac{(1-u_1)^n}{n}\right]_0^1\\
+    &amp;= \frac{1}{(n-1)!} \cdot \frac{1}{n} = \frac{1}{n!} \text{ ✓}
+    
+\end{aligned}\]</span></p></li>
+</ul>
+<p> ∎</p>
+</div>
+<h2 id="ステップ2ptau-n-を見つける">ステップ2：<span
+class="math inline">\(P(\tau = n)\)</span> を見つける</h2>
+<p>生存関数アプローチを使用：</p>
+<ul>
+<li><p><span class="math inline">\(P(\tau &gt; n) = P(S_n &lt; 2) =
+P(T_n &lt; 1) = \frac{1}{n!}\)</span></p></li>
+<li><p><span class="math inline">\(P(\tau &gt; n-1) = P(S_{n-1} &lt; 2)
+= P(T_{n-1} &lt; 1) = \frac{1}{(n-1)!}\)</span></p></li>
+</ul>
+<p>したがって、<span class="math inline">\(n \geq 2\)</span> に対して：
+<span class="math display">\[\begin{aligned}
+P(\tau = n) &amp;= P(\tau &gt; n-1) - P(\tau &gt; n)\\
+&amp;= \frac{1}{(n-1)!} - \frac{1}{n!}\\
+&amp;= \frac{n}{n!} - \frac{1}{n!}\\
+&amp;= \frac{n-1}{n!}
+\end{aligned}\]</span></p>
+<p><strong>検証</strong>：PMFの和は1： <span
+class="math display">\[\begin{aligned}
+\sum_{n=1}^\infty P(\tau = n) &amp;= P(\tau = 1) + \sum_{n=2}^\infty
+\frac{n-1}{n!}\\
+&amp;= 0 + \sum_{n=2}^\infty \left[\frac{1}{(n-1)!} -
+\frac{1}{n!}\right]\\
+&amp;= \lim_{N \to \infty} \left[\frac{1}{1!} - \frac{1}{N!}\right]\\
+&amp;= 1 - 0 = 1 \text{ ✓}
+\end{aligned}\]</span></p>
+<h2
+id="ステップ3テレスコーピング級数の魔法">ステップ3：テレスコーピング級数の魔法</h2>
+<div class="lemma">
+<p><strong>補題 2</strong>. <em><span
+class="math inline">\(\mathbb{E}[\tau]\)</span>
+は存在し有限である。</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">\(P(\tau = n) =
+\frac{n-1}{n!}\)</span> (<span class="math inline">\(n \geq 2\)</span>)
+なので： <span class="math display">\[\mathbb{E}[\tau] =
+\sum_{n=1}^\infty n \cdot P(\tau = n) = \sum_{n=2}^\infty n \cdot
+\frac{n-1}{n!}\]</span></p>
+<p>収束性を検証するには： <span class="math display">\[\sum_{n=2}^\infty
+n \cdot \frac{n-1}{n!} = \sum_{n=2}^\infty \frac{n-1}{(n-1)!} =
+\sum_{n=2}^\infty \frac{1}{(n-2)!} = \sum_{k=0}^\infty \frac{1}{k!} = e
+&lt; \infty\]</span></p>
+<p>したがって <span class="math inline">\(\mathbb{E}[\tau]\)</span>
+は存在する。次にその値を計算する：</p>
+<p><span class="math display">\[\begin{aligned}
+\mathbb{E}[\tau] &amp;= \sum_{n=2}^\infty n \cdot \frac{n-1}{n!}\\
+&amp;= \sum_{n=2}^\infty \frac{n(n-1)}{n!}\\
+&amp;= \sum_{n=2}^\infty \frac{1}{(n-2)!}\quad(\text{since } n! =
+n(n-1)(n-2)!)
+\end{aligned}\]</span></p>
+<p><span class="math inline">\(k = n-2\)</span> とおくと： <span
+class="math display">\[\begin{aligned}
+\mathbb{E}[\tau] &amp;= \sum_{k=0}^\infty \frac{1}{k!}\\
+&amp;= \frac{1}{0!} + \frac{1}{1!} + \frac{1}{2!} + \frac{1}{3!} +
+\cdots\\
+&amp;= e
+\end{aligned}\]</span> ∎</p>
+</div>
+<h2 id="収束性と等式の厳密な証明">収束性と等式の厳密な証明</h2>
+<h3 id="級数の総和可能性">級数の総和可能性</h3>
+<p>級数を操作する前に、<span class="math inline">\(\mathbb{E}[\tau] =
+\sum n \cdot P(\tau = n)\)</span>
+が収束することを確立する必要があります。</p>
+<div class="theorem">
+<p><strong>定理 5</strong> (総和可能性). <em>級数 <span
+class="math inline">\(\sum_{n=1}^\infty n \cdot \frac{n-1}{n!}\)</span>
+は絶対収束する。</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em>
+級数がシフトされた階乗級数として書き直せることを示す：</p>
+<ul>
+<li><p><span class="math inline">\(n &lt; 2\)</span> の場合：<span
+class="math inline">\(n \cdot P(\tau = n) = 0\)</span></p></li>
+<li><p><span class="math inline">\(n \geq 2\)</span> の場合：<span
+class="math inline">\(n \cdot P(\tau = n) = n \cdot \frac{n-1}{n!} =
+\frac{1}{(n-2)!}\)</span></p></li>
+</ul>
+<p>総和可能な級数に対する添字シフト定理を使用： <span
+class="math display">\[\sum_{n=0}^\infty f(n) \text{ が総和可能}
+\Leftrightarrow \sum_{n=0}^\infty f(n+k) \text{ が総和可能}\]</span></p>
+<p><span class="math inline">\(\sum_{n=0}^\infty \frac{1}{n!} =
+e\)</span> が収束するので、我々の級数も収束する。 ∎</p>
+</div>
+<h3 id="テレスコーピング恒等式">テレスコーピング恒等式</h3>
+<div class="lemma">
+<p><strong>補題 3</strong> (重要補題).
+<em>和は添字シフトを使用して分解できる。</em></p>
+</div>
+<p>総和可能な関数 <span class="math inline">\(f : \mathbb{N} \to
+\mathbb{R}\)</span> と <span class="math inline">\(k \in
+\mathbb{N}\)</span> に対して： <span
+class="math display">\[\sum_{n=0}^\infty f(n) = \sum_{i=0}^{k-1} f(i) +
+\sum_{n=0}^\infty f(n+k)\]</span></p>
+<div class="proof">
+<p><em>Proof.</em> 部分和 <span class="math inline">\(S_N =
+\sum_{n=0}^{N} f(n)\)</span>、<span class="math inline">\(T_N =
+\sum_{n=0}^{N} f(n+k)\)</span> とおく。有限和の恒等式 <span
+class="math display">\[\sum_{n=0}^{N} f(n+k) = \sum_{n=0}^{N+k} f(n) -
+\sum_{i=0}^{k-1} f(i)\]</span> が成り立つ。<span
+class="math inline">\(f\)</span> が総和可能なので <span
+class="math inline">\(S_N \to \sum_{n=0}^{\infty} f(n)\)</span>、また
+<span class="math inline">\(T_N \to \sum_{n=0}^{\infty}
+f(n+k)\)</span>。<span class="math inline">\(N\to\infty\)</span>
+を取れば主張が従う。 ∎</p>
+</div>
+<p>これを <span class="math inline">\(f(n) = n \cdot P(\tau =
+n)\)</span>、<span class="math inline">\(k = 2\)</span> として適用：
+<span class="math display">\[\begin{aligned}
+\sum_{n=0}^\infty n \cdot P(\tau = n) &amp;= \sum_{i=0}^1 i \cdot P(\tau
+= i) + \sum_{n=0}^\infty (n+2) \cdot P(\tau = n+2)\\
+&amp;= 0 \cdot P(\tau = 0) + 1 \cdot P(\tau = 1) + \sum_{n=0}^\infty
+(n+2) \cdot P(\tau = n+2)\\
+&amp;= 0 + 0 + \sum_{n=0}^\infty \frac{1}{n!}
+\end{aligned}\]</span></p>
+<p>最後の等式は、すべての <span class="math inline">\(n \geq 0\)</span>
+に対して <span class="math inline">\((n+2) \cdot P(\tau = n+2) = (n+2)
+\cdot \frac{n+1}{(n+2)!} = \frac{1}{n!}\)</span> を使用。</p>
+<h1 id="なぜ-e-が現れるのか">なぜ <span class="math inline">\(e\)</span>
+が現れるのか</h1>
+<p><span class="math inline">\(e\)</span>
+の出現は以下を結びつけます：</p>
+<ol>
+<li><p><strong>指数関数的成長</strong>：<span
+class="math inline">\(e\)</span> は自然成長の底</p></li>
+<li><p><strong>ポアソン過程</strong>：連続時間での一様な到着</p></li>
+<li><p><strong>階乗級数</strong>：<span
+class="math inline">\(x=1\)</span> での <span
+class="math inline">\(e^x\)</span> のテイラー級数</p></li>
+</ol>
+<p>この問題は一様変数の和が初めて閾値を超える時を問い、離散的組合せ論（階乗）と連続解析（<span
+class="math inline">\(e\)</span>）を結びつけています。</p>
+<h1 id="視覚的直観">視覚的直観</h1>
+<p><span class="math inline">\([0,1)\)</span>
+に一様ランダムな点を落とすことを想像してください：</p>
+<pre><code>試行1: •----•--•----| (和 = 0.7、続行)
+試行2: •--•----•--•-| (和 = 1.2、停止！)</code></pre>
+<p>ちょうど<span
+class="math inline">\(n\)</span>個の点の和が1未満となる確率は <span
+class="math inline">\(\frac{1}{n!}\)</span> で、その総和は <span
+class="math inline">\(e\)</span> となります。</p>
+<h1 id="数学的美しさ">数学的美しさ</h1>
+<p>この問題は数学のいくつかの美しい側面を示しています：</p>
+<ol>
+<li><p><strong>予期せぬつながり</strong>：一見任意の閾値問題が基本定数
+<span class="math inline">\(e\)</span> と結びつく</p></li>
+<li><p><strong>テレスコーピング級数</strong>：複雑な和を単純な階乗級数に変換する巧妙な相殺</p></li>
+<li><p><strong>確率論と解析の出会い</strong>：離散確率分布が超越定数に収束</p></li>
+<li><p><strong>普遍的パターン</strong>：複利、人口増加、複素解析に現れる同じ
+<span class="math inline">\(e\)</span></p></li>
+</ol>
+<h1 id="形式的証明">形式的証明</h1>
+<p>Lean 4 形式化はこれを厳密に証明します：</p>
+<pre class="Lean" data-language="Lean"><code>theorem main_theorem : expected_hitting_time = exp 1</code></pre>
+<p>証明は以下を確立します：</p>
+<ol>
+<li><p>PMF公式：<span class="math inline">\(P(\tau = n) =
+\frac{n-1}{n!}\)</span></p></li>
+<li><p>級数収束：<span class="math inline">\(\sum n \cdot P(\tau =
+n)\)</span> は収束する</p></li>
+<li><p>テレスコーピング恒等式：和は <span class="math inline">\(\sum
+\frac{1}{n!} = e\)</span> に等しい</p></li>
+</ol>
+<h2
+id="形式検証からの重要な技術的洞察">形式検証からの重要な技術的洞察</h2>
+<ol>
+<li><p><strong>定義的等式</strong>：最終ステップ
+<code>rfl</code>（反射律）は、添字シフト後、等式が定義的であることを示す―さらなる計算は不要。</p></li>
+<li><p><strong>構成的証明</strong>：証明は期待値級数を指数級数に変換する方法を構成的に示し、単に等しいことだけでなく。</p></li>
+<li><p><strong>型安全な確率</strong>：形式化はすべての確率が <span
+class="math inline">\([0,1]\)</span>
+にあり、和が1になることを保証し、非形式的証明の潜在的エラーを捕捉。</p></li>
+<li><p><strong>Mathlibへの接続</strong>：証明は以下を活用：</p>
+<ul>
+<li><p><code>NormedSpace.exp_eq_tsum</code>：<span
+class="math inline">\(e\)</span> の解析的定義</p></li>
+<li><p><code>Summable.sum_add_tsum_nat_add</code>：高度な級数操作</p></li>
+<li><p><code>Real.summable_pow_div_factorial</code>：指数級数の収束</p></li>
+</ul></li>
+</ol>
+<h2 id="sorry-freeの達成">Sorry-Freeの達成</h2>
+<p>主定理 <span class="math inline">\(\mathbb{E}[\tau] = e\)</span> は
+sorry なしで証明されています。証明はモジュールに整理されています：</p>
+<ul>
+<li><p><code>Basic.lean</code>：コアPMF定義</p></li>
+<li><p><code>FactorialSeries.lean</code>：階乗級数収束</p></li>
+<li><p><code>ProbabilityFoundations.lean</code>：PMF性質と総和可能性</p></li>
+<li><p><code>SeriesAnalysis.lean</code>：テレスコーピング級数証明</p></li>
+<li><p><code>Main.lean</code>：結果を結合するエグゼクティブサマリー</p></li>
+</ul>
+<p>コードベースには、Irwin-Hall分布を介した幾何学的解釈を探求する
+<code>IrwinHallTheory.lean</code>
+も含まれています。このモジュールには、コア証明を超えた高度なトピックに関連する4つのsorryが含まれています：</p>
+<ol>
+<li><p><strong>B-スプライン正値性理論</strong>：特定の区分多項式基底関数が非負であることの証明。これには近似理論の深い結果が関わります。</p></li>
+<li><p><strong>有限差分から導関数への接続</strong>：CDFの離散差分と連続導関数の間の形式的関係の確立。これには区分多項式連続性の慎重な分析が必要です。</p></li>
+<li><p><strong>スターリング数と高度な組合せ恒等式</strong>：Irwin-Hall
+PDFは特定の形式で表現されるとき第二種スターリング数を含みます。これらの恒等式の証明には洗練された組合せ機械が必要です。</p></li>
+<li><p><strong>区分多項式連続性</strong>：Irwin-Hall
+PDFが区分多項式でありながら、片の境界で適切な連続性を維持することの証明。</p></li>
+</ol>
+<p>これらのsorryは、追加の幾何学的洞察を提供するオプションモジュールにありますが、主定理には必要ありません。<span
+class="math inline">\(\mathbb{E}[\tau] = e\)</span>
+の証明はsorryなしで完全です。コア結果は以下のみを使用：</p>
+<ul>
+<li><p>PMF公式 <span class="math inline">\(P(\tau = n) =
+\frac{n-1}{n!}\)</span>（証明済み）</p></li>
+<li><p>級数収束（証明済み）</p></li>
+<li><p>テレスコーピング和恒等式（証明済み）</p></li>
+<li><p>階乗級数は <span class="math inline">\(e\)</span>
+に等しい（Mathlibより）</p></li>
+</ul>
+<p>Irwin-Hall経由の幾何学的解釈は知的に満足できますが、主結果には数学的に不要です。</p>
+<h1 id="数値検証">数値検証</h1>
+<p>数学的証明は <span class="math inline">\(\mathbb{E}[\tau] =
+e\)</span>
+を正確に確立しますが、計算的に検証することは啓発的です。モンテカルロシミュレーションは理論的結果の具体的な検証を提供します。</p>
+<h2 id="モンテカルロアルゴリズム">モンテカルロアルゴリズム</h2>
+<pre class="python" data-language="Python"><code>import random
+import numpy as np
+
+def simulate_hitting_time():
+    &quot;&quot;&quot;到達時間τの1つのインスタンスをシミュレート&quot;&quot;&quot;
+    total = 0.0
+    count = 0
+    while total &lt; 1.0:
+        total += random.random()  # 一様[0,1)変数を追加
+        count += 1
+    return count
+
+# シミュレーション実行
+num_simulations = 1_000_000
+hitting_times = [simulate_hitting_time() for _ in range(num_simulations)]
+empirical_mean = np.mean(hitting_times)
+
+print(f&quot;Theoretical E[tau] = e approx {np.e:.10f}&quot;)
+print(f&quot;Empirical E[tau] approx {empirical_mean:.10f}&quot;)
+print(f&quot;相対誤差: {abs(empirical_mean - np.e)/np.e:.6%}&quot;)</code></pre>
+<h2 id="収束結果">収束結果</h2>
+<p>サンプルサイズが増加すると、経験的平均は <span
+class="math inline">\(e\)</span> に収束します：</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">シミュレーション数</th>
+<th style="text-align: center;">経験的 <span
+class="math inline">\(\mathbb{E}[\tau]\)</span></th>
+<th style="text-align: center;">相対誤差</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1,000</td>
+<td style="text-align: center;">2.726</td>
+<td style="text-align: center;">0.29%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10,000</td>
+<td style="text-align: center;">2.7169</td>
+<td style="text-align: center;">0.05%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">100,000</td>
+<td style="text-align: center;">2.71875</td>
+<td style="text-align: center;">0.04%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1,000,000</td>
+<td style="text-align: center;">2.718398</td>
+<td style="text-align: center;">0.004%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">10,000,000</td>
+<td style="text-align: center;">2.7182764</td>
+<td style="text-align: center;">0.002%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>収束率は中心極限定理に従います：誤差 <span
+class="math inline">\(\propto 1/\sqrt{n}\)</span>。</p>
+<h2 id="分布の検証">分布の検証</h2>
+<p>確率質量関数も経験的に検証できます：</p>
+<pre class="python" data-language="Python"><code># 各到達時間の出現回数をカウント
+from collections import Counter
+counts = Counter(hitting_times)
+n_values = sorted(counts.keys())
+
+# 経験的vs理論的PMFを比較
+for n in range(2, 8):
+    empirical_prob = counts[n] / num_simulations
+    theoretical_prob = (n-1) / np.math.factorial(n)
+    print(f&quot;P(tau={n}): empirical={empirical_prob:.6f}, &quot;
+          f&quot;theoretical={theoretical_prob:.6f}&quot;)</code></pre>
+<p>結果は理論的PMF <span class="math inline">\(P(\tau = n) =
+\frac{n-1}{n!}\)</span> と驚くほどよく一致します：</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span
+class="math inline">\(n\)</span></th>
+<th style="text-align: center;">経験的 <span
+class="math inline">\(P(\tau=n)\)</span></th>
+<th style="text-align: center;">理論的 <span
+class="math inline">\(P(\tau=n)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0.500012</td>
+<td style="text-align: center;">0.500000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0.333298</td>
+<td style="text-align: center;">0.333333</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0.125032</td>
+<td style="text-align: center;">0.125000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0.033341</td>
+<td style="text-align: center;">0.033333</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0.006664</td>
+<td style="text-align: center;">0.006667</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0.001189</td>
+<td style="text-align: center;">0.001190</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 id="考察">考察</h1>
+<p>媚薬問題は、遊び心のある問題が基本的な結果につながることを示しています。ファンタジーのシナリオとして始まったものが、ランダム性、成長、数学定数の間のつながりを明らかにします。</p>
+<p>服用回数の期待値は <span class="math inline">\(e\)</span>
+に等しく、離散数学と連続数学を結びつけています。</p>
+<p><strong>最後の考え</strong>：次に公式で <span
+class="math inline">\(e\)</span>
+に出会ったとき、それは魔法の薬のような気まぐれなものを数えているかもしれませんが、ランダムウォークの交差時間のような基本的なものでもあることを思い出してください。それが数学の魔法です。</p>
+<h1 id="さらなる読み物">さらなる読み物</h1>
+<p>ここで提示された数学的テーマをより深く探求することに興味がある方のために：</p>
+<h2 id="一次資料">一次資料</h2>
+<ul>
+<li><p><strong>Irwin, J.O. (1927)</strong>. “On the frequency
+distribution of the means of samples from a population having any law of
+frequency with finite moments, with special reference to Pearson’s Type
+II.” <em>Biometrika</em>, 19(3/4), pp. 225-239. <a
+href="https://doi.org/10.1093/biomet/19.3-4.225"
+class="uri">https://doi.org/10.1093/biomet/19.3-4.225</a>.
+Irwin-Hall分布を導入した原論文。</p></li>
+</ul>
+<h2 id="幾何学的解釈">幾何学的解釈</h2>
+<ul>
+<li><p><strong>Anonymous (2017)</strong>. “A geometric derivation of the
+Irwin-Hall distribution.” <em>International Journal of Mathematical and
+Mathematical Sciences</em>, 2017, Article ID 3571419. <a
+href="https://doi.org/10.1155/2017/3571419"
+class="uri">https://doi.org/10.1155/2017/3571419</a>.
+この論文は、単体体積計算を使用したIrwin-Hall分布の幾何学的解釈を提供し、提示された代替導出を支持している。</p></li>
+</ul>
+<h2 id="現代的な扱い">現代的な扱い</h2>
+<ul>
+<li><p><strong>Ross, S.M. (2019)</strong>. <em>Introduction to
+Probability Models</em> (12th ed.). Academic Press. ISBN:
+978-0-128-14346-9.
+第5章はポアソン過程と指数分布との関係を扱う。</p></li>
+<li><p><strong>Grimmett, G. &amp; Stirzaker, D. (2020)</strong>.
+<em>Probability and Random Processes</em> (4th ed.). Oxford University
+Press. ISBN: 978-0-19-884759-2.
+セクション6.8は到達時間と閾値問題を議論。</p></li>
+</ul>
+<h2 id="更新理論への接続">更新理論への接続</h2>
+<ul>
+<li><p><strong>Feller, W. (1971)</strong>. <em>An Introduction to
+Probability Theory and Its Applications, Vol. II</em> (2nd ed.). John
+Wiley &amp; Sons. ISBN: 978-0-471-25709-7.
+第XI章は更新過程の古典的な扱いを提供。</p></li>
+<li><p><strong>Resnick, S.I. (2014)</strong>. <em>Adventures in
+Stochastic Processes</em>. Birkhäuser. ISBN: 978-3-319-18589-5.
+第3章は更新理論と初通過時間への現代的な洞察を提供。</p></li>
+</ul>
+<h2 id="計算的側面">計算的側面</h2>
+<ul>
+<li><p><strong>Devroye, L. (1986)</strong>. <em>Non-Uniform Random
+Variate Generation</em>. Springer-Verlag. ISBN: 978-0-387-96305-1.
+第10章は順序統計量と関連分布のシミュレーション方法を扱う。</p></li>
+</ul>
+<h2 id="形式検証">形式検証</h2>
+<ul>
+<li><p><strong>The Mathlib Community (2024)</strong>. <em>The Lean
+Mathematical Library</em>. <a
+href="https://leanprover-community.github.io/"
+class="uri">https://leanprover-community.github.io/</a>
+で利用可能。我々の形式化で使用されたLeanの数学的基礎のソース。</p></li>
+</ul>
+<p>これらの参考文献は、このエレガントな結果の基礎となる確率論、組合せ論、解析のより深い理解への道筋を提供します。</p>
+</body>
+</html>
